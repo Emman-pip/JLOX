@@ -2,7 +2,6 @@
 #include "../include/Token.h"
 #include <any>
 #include <cstdlib>
-#include <iostream>
 #include <string>
 #include "../include/Lox.h"
 
@@ -57,6 +56,10 @@ void Scanner::addToken(TokenType type, std::any literal) {
 
 char Scanner::advance() {
 	return source.at(current++);
+}
+
+void Scanner::advanceTwice() {
+	current+=2;
 }
 
 char Scanner::peek() {
@@ -132,9 +135,25 @@ void Scanner::scanToken() {
 			addToken(match('=') ? TokenType::EQUAL_EQUAL : TokenType::EQUAL);
 			break;
 		case '/':
-			if (match('/')) {
+			if (match('/'))  { // single line comments
 				while (peek() != '\n' && !isAtEnd()) advance();
-			} else {
+				line++;
+			} else if (match('*'))  { // block comments, with nesting
+				int blockCount = 1;
+				while (!isAtEnd()) {
+					if (peek() == '\n') line++;
+					if (peek() == '*' && peekNext() == '/')  {
+						advanceTwice();
+						blockCount--;
+					} else if (peek() == '/' && peekNext() == '*') {
+						blockCount++;
+						advance();
+					}
+					if (blockCount == 0)
+						break;
+					advance();
+				};
+			} else  { // for literal SLASH
 				addToken(TokenType::SLASH);
 			}
 			break;

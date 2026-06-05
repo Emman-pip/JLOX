@@ -40,6 +40,7 @@ class Scanner {
 		bool isAtEnd();
 		void scanToken();
 		char advance();
+		void advanceTwice();
 		bool match(char c);
 		char peek();
 		char peekNext();
