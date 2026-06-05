@@ -9,13 +9,15 @@ class Scanner {
 	private:
 		std::string source;
 		std::vector<Token> tokens = {};
-		long unsigned int start;
+		long unsigned int start = 0;
 		long unsigned int current = 0;
-		int line;
+		long unsigned int line = 1;
 		bool isAtEnd();
 		void scanToken();
 		char advance();
 		bool match(char c);
+		char peek();
+		void string();
 		void addToken(TokenType type);
 		void addToken(TokenType type, std::any literal);
 	public:

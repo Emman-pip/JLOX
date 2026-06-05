@@ -1,3 +1,2 @@
-print "hi jlox";
-
-var c = "hi world hehehe";
+()hi
+"hello world"

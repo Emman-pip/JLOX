@@ -34,7 +34,7 @@ void Lox::runPrompt() {
 	for (;;) {
 		std::string repl_line;
 		std::cout << "> ";
-		std::getline(std::cin, repl_line, ';');
+		std::getline(std::cin, repl_line);
 		std::cout << std::endl;
 		if (std::cin.eof()) break;
 		std::cin.clear();

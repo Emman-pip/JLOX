@@ -1,6 +1,7 @@
 #include "../include/Scanner.h"
 #include "../include/Token.h"
 #include <any>
+#include <iostream>
 #include <string>
 #include "../include/Lox.h"
 
@@ -27,12 +28,17 @@ void Scanner::addToken(TokenType type) {
 }
 
 void Scanner::addToken(TokenType type, std::any literal) {
-	std::string text = source.substr(start, current);
+	std::string text = source.substr(start, current-start);
 	tokens.push_back(Token(type, text, literal, line));
 }
 
 char Scanner::advance() {
 	return source.at(current++);
+}
+
+char Scanner::peek() {
+	if (isAtEnd()) return '\0';
+	return source.at(current);
 }
 
 bool Scanner::match(char c) {
@@ -42,6 +48,20 @@ bool Scanner::match(char c) {
 	}
 	current++;
 	return true;
+}
+
+void Scanner::string(){
+	while (peek() != '"' && !isAtEnd()) {
+    if (peek() == '\n') line++;
+		advance();
+	}
+	if (isAtEnd()) {
+		Lox::error(line, "Unterminated string.");
+		return;
+	}
+	current++;
+	std::string value = source.substr(start+1, current - start - 1);
+	addToken(TokenType::STRING, value);
 }
 
 void Scanner::scanToken() {
@@ -56,7 +76,6 @@ void Scanner::scanToken() {
 		case ',': addToken(TokenType::COMMA); break;
 		case '-': addToken(TokenType::MINUS); break;
 		case ';': addToken(TokenType::SEMICOLON); break;
-		case '/': addToken(TokenType::SLASH); break;
 		case '*': addToken(TokenType::STAR); break;
 		// one or two characters
 		case '!':
@@ -71,8 +90,27 @@ void Scanner::scanToken() {
 		case '=':
 			addToken(match('=') ? TokenType::EQUAL_EQUAL : TokenType::EQUAL);
 			break;
+		case '/':
+			if (match('/')) {
+				while (peek() != '\n' && !isAtEnd()) advance();
+			} else {
+				addToken(TokenType::SLASH);
+			}
+			break;
+		case ' ':
+		case '\r':
+		case '\t':
+			break;
+		case '\n':
+			line++;
+			break;
+		case '"':
+			string();
+			break;
 		default:
 			Lox::error(line, "Unexpected character");
 			break;
 	}
 }
+
+
