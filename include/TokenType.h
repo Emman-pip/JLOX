@@ -1,6 +1,7 @@
 #ifndef TOKEN_TYPE_H
 #define TOKEN_TYPE_H
 #include <functional>
+#include <string>
 enum class TokenType {
 	// single characters
 	LEFT_PARENS, RIGHT_PARENS,
@@ -21,6 +22,8 @@ enum class TokenType {
 	AND, CLASS, ELSE, FALSE, FUN, FOR, IF, NIL, OR, 
 	PRINT, RETURN, SUPER, THIS, TRUE, VAR, WHILE,
 
-	EOF
+	EOF_TYPE,
 };
+
+std::string TokenTypeToString(TokenType type);
 #endif
