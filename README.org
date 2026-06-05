@@ -4,7 +4,7 @@
 This is a tree-walk interpreter guided by Robert Nystom's book, Crafting
 Interpreters. This is a precursor project in the direction of creating my
 personal programming language. The following compose this personal project:
-- [ ] Scanner/Lexer
+- [X] Scanner/Lexer
 - [ ] Abstract Syntax Tree (AST)
 - [ ] Parser
 - [ ] Interpreter/Walker
