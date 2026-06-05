@@ -1,0 +1,22 @@
+#+title: Readme
+* JLOX cpp implementation
+
+This is a tree-walk interpreter guided by Robert Nystom's book, Crafting
+Interpreters. This is a precursor project in the direction of creating my
+personal programming language. The following compose this personal project:
+- [ ] Scanner/Lexer
+- [ ] Abstract Syntax Tree (AST)
+- [ ] Parser
+- [ ] Interpreter/Walker
+- [ ] Resolver
+
+
+
+I aim to familiarize myself with the data structures and algorithms used in the
+Part 1 of the book. I will create a second interpreter, a bytecode virtual
+machine, after this one.
+
+
+
+After that, I will create my personal programming language... more of that when
+the time comes.
