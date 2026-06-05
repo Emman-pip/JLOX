@@ -1,5 +1,4 @@
 #include "../include/Token.h"
-#include <sstream>
 #include <string>
 
 Token::Token(TokenType type, std::string lexeme, std::any literal, int line)
