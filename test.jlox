@@ -1,14 +1,1 @@
-/* This comment never ends
-var x = 10;
-print x;
-*/
-
-/* Normal block comment */ print "Hello";
-
-/* Outer /* Inner /* Deepest */ More Outer */ Still Outer */ var success = true;
-
-
-/*/
-
-
-/* var x = 123.45; /* nested */ print x; */ var y = 50;
+var = 1 + 1;
