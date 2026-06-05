@@ -1,24 +1,14 @@
-"NESTED COMMENT BLOCK!!"
-/*
-/*
-string = "hi world"
-heheh
-
-heheh
-/*
-*/
-/*
-while (1 == 1) {
-	print "YES";
-}
-*/
-123
-*/
-/*
-okay = "okay";
-aftershit = "i should be ded";
-*/
+/* This comment never ends
+var x = 10;
+print x;
 */
 
+/* Normal block comment */ print "Hello";
 
-123.43242.12313
+/* Outer /* Inner /* Deepest */ More Outer */ Still Outer */ var success = true;
+
+
+/*/
+
+
+/* var x = 123.45; /* nested */ print x; */ var y = 50;

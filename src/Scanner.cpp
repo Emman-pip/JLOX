@@ -147,7 +147,7 @@ void Scanner::scanToken() {
 						blockCount--;
 					} else if (peek() == '/' && peekNext() == '*') {
 						blockCount++;
-						advance();
+						advanceTwice();
 					}
 					if (blockCount == 0)
 						break;
