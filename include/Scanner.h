@@ -15,6 +15,7 @@ class Scanner {
 		bool isAtEnd();
 		void scanToken();
 		char advance();
+		bool match(char c);
 		void addToken(TokenType type);
 		void addToken(TokenType type, std::any literal);
 	public:

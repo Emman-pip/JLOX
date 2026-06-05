@@ -35,6 +35,15 @@ char Scanner::advance() {
 	return source.at(current++);
 }
 
+bool Scanner::match(char c) {
+	if (isAtEnd()) return false;
+	if (c != source.at(current)) {
+		return false;
+	}
+	current++;
+	return true;
+}
+
 void Scanner::scanToken() {
 	char c = advance();
 	switch (c) {
@@ -49,6 +58,19 @@ void Scanner::scanToken() {
 		case ';': addToken(TokenType::SEMICOLON); break;
 		case '/': addToken(TokenType::SLASH); break;
 		case '*': addToken(TokenType::STAR); break;
+		// one or two characters
+		case '!':
+			addToken(match('=') ? TokenType::BANG_EQUAL : TokenType::BANG);
+			break;
+		case '<':
+			addToken(match('=') ? TokenType::LESS_EQUAL : TokenType::LESS);
+			break;
+		case '>':
+			addToken(match('=') ? TokenType::GREATER_EQUAL : TokenType::GREATER);
+			break;
+		case '=':
+			addToken(match('=') ? TokenType::EQUAL_EQUAL : TokenType::EQUAL);
+			break;
 		default:
 			Lox::error(line, "Unexpected character");
 			break;
