@@ -36,8 +36,10 @@ void Lox::runPrompt() {
 		std::cout << "> ";
 		std::getline(std::cin, repl_line);
 		std::cout << std::endl;
-		if (std::cin.eof()) break;
-		std::cin.clear();
+		if (std::cin.eof() && !std::getline(std::cin, repl_line)) {
+        std::cout << "\n"; // Print a clean final newline on exit
+        break;
+    }
 		run(repl_line); // reset the error so the REPL does not crash!!
 		Lox::hadError = false;
 	}

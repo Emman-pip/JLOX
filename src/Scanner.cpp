@@ -1,6 +1,8 @@
 #include "../include/Scanner.h"
 #include "../include/Token.h"
 #include <any>
+#include <cstdlib>
+#include <iostream>
 #include <string>
 #include "../include/Lox.h"
 
@@ -21,8 +23,19 @@ bool Scanner::isAtEnd(){
 	return current >= source.length();
 }
 
+
 bool Scanner::isDigit(char c) {
 	return c >= '0' && c <= '9';
+}
+
+
+bool Scanner::isAlpha(char c) {
+	return (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || c == '_';
+}
+
+
+bool Scanner::isAlphaNumeric(char c) {
+	return isAlpha(c) || isDigit(c);
 }
 
 void Scanner::number() {
@@ -81,6 +94,17 @@ void Scanner::string(){
 	addToken(TokenType::STRING, value);
 }
 
+void Scanner::identifier() {
+	while (!isAtEnd() &&  isAlphaNumeric(source.at(current)) ) advance();
+
+	std::string text = source.substr(start, current-start);
+	static std::unordered_map<std::string, TokenType> keywords = Scanner::get_keywords();
+	auto keyword = keywords.find(text);
+	TokenType type = (keyword == keywords.end()) ? 
+		TokenType::IDENTIFIER : keyword->second;
+	addToken(type);
+}
+
 void Scanner::scanToken() {
 	char c = advance();
 	switch (c) {
@@ -125,11 +149,12 @@ void Scanner::scanToken() {
 			string();
 			break;
 		default:
-			if (isDigit(c)) {
+			if (isDigit(c))
 				number();
-				break;
-			}
-			Lox::error(line, "Unexpected character");
+			else if (isAlpha(c))
+				identifier();
+			else
+				Lox::error(line, "Unexpected character");
 			break;
 	}
 }
