@@ -9,7 +9,7 @@ class Token {
 		const TokenType type; 
 		const std::string lexeme;
 		const std::any literal;
-		const int line;
+		int line = 1;
 
 	public:
 		Token(TokenType type, std::string lexeme, std::any literal, int line);

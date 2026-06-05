@@ -1,4 +1,6 @@
 #include "../include/Lox.h"
+#include "../include/Scanner.h"
+#include "../include/Token.h"
 #include <cstdlib>
 #include <cstring>
 #include <fstream>
@@ -43,14 +45,13 @@ void Lox::runPrompt() {
 }
 
 void Lox::run(std::string source) {
-	// Scanner scanner(source);
-	//
-	// std::vector<Token> tokens = scanner.scanTokens();
-	//
-	// for (Token token : tokens) {
-	// 	std::cout << token << std::endl;
-	// }
-	std::cout << "not running yet... \n" << source << std::endl;
+	Scanner scanner(source);
+
+	std::vector<Token> tokens = scanner.scanTokens();
+
+	for (Token token : tokens) {
+		std::cout << token.toString() << std::endl;
+	}
 }
 
 void Lox::error(int line, std::string message) {
