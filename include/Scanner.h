@@ -12,12 +12,15 @@ class Scanner {
 		long unsigned int start = 0;
 		long unsigned int current = 0;
 		long unsigned int line = 1;
+		bool isDigit(char c);
 		bool isAtEnd();
 		void scanToken();
 		char advance();
 		bool match(char c);
 		char peek();
+		char peekNext();
 		void string();
+		void number();
 		void addToken(TokenType type);
 		void addToken(TokenType type, std::any literal);
 	public:

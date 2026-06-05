@@ -1,7 +1,6 @@
 #include "../include/Scanner.h"
 #include "../include/Token.h"
 #include <any>
-#include <iostream>
 #include <string>
 #include "../include/Lox.h"
 
@@ -22,6 +21,17 @@ bool Scanner::isAtEnd(){
 	return current >= source.length();
 }
 
+bool Scanner::isDigit(char c) {
+	return c >= '0' && c <= '9';
+}
+
+void Scanner::number() {
+	while (isDigit(peek())) advance();
+	if (peek() == '.' && isDigit(peekNext())) advance();
+	while (isDigit(peek())) advance();
+	double value = std::stod(source.substr(start, start-current));
+	addToken(TokenType::NUMBER, value);
+}
 
 void Scanner::addToken(TokenType type) {
 	addToken(type, NULL);
@@ -40,6 +50,13 @@ char Scanner::peek() {
 	if (isAtEnd()) return '\0';
 	return source.at(current);
 }
+
+
+char Scanner::peekNext() {
+	if (isAtEnd()) return '\0';
+	return source.at(current+1);
+}
+
 
 bool Scanner::match(char c) {
 	if (isAtEnd()) return false;
@@ -108,6 +125,10 @@ void Scanner::scanToken() {
 			string();
 			break;
 		default:
+			if (isDigit(c)) {
+				number();
+				break;
+			}
 			Lox::error(line, "Unexpected character");
 			break;
 	}
