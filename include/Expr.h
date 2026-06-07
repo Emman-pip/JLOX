@@ -6,6 +6,10 @@ class Expr {
 	public:
 		virtual ~Expr() = default;
 		virtual Expr* accept(Visitor& visitor) = 0;
+		virtual Expr* accept(BinaryVisitor& visitor) = 0;
+		virtual Expr* accept(UnaryVisitor& visitor) = 0;
+		virtual Expr* accept(LiteralVisitor& visitor) = 0;
+		virtual Expr* accept(GroupingVisitor& visitor) = 0;
 };
 class Unary : public Expr  {
 	private:
@@ -16,14 +20,14 @@ class Unary : public Expr  {
 		~Unary() {
 			delete right;
 		}
-		Expr* accept(Visitor& visitor) override;
+		Expr* accept(UnaryVisitor& visitor) override;
 };
 class Literal : public Expr  {
 	private:
 		const std::any value;
 	public:
 		Literal(std::any value);
-		Expr* accept(Visitor& visitor) override;
+		Expr* accept(LiteralVisitor& visitor) override;
 };
 
 class Grouping : public Expr  {
@@ -34,7 +38,7 @@ class Grouping : public Expr  {
 		~Grouping(){
 			delete expression;
 		}
-		Expr* accept(Visitor& visitor) override;
+		Expr* accept(GroupingVisitor& visitor) override;
 };
 
 class Binary : public Expr  {
@@ -48,6 +52,6 @@ class Binary : public Expr  {
 			delete left;
 			delete right;
 		}
-		Expr* accept(Visitor& visitor) override;
+		Expr* accept(BinaryVisitor& visitor) override;
 };
 #endif
