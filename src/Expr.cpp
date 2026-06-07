@@ -1,37 +1,45 @@
 #include "../include/Expr.h"
 #include "../include/Visitor.h"
-#include <any>
 
 Binary::Binary(Expr* left, Token operation, Expr* right) :
 	left(left), operation(operation), right(right) {};
 
-Expr* Binary::accept(BinaryVisitor& visitor) {
-	return visitor.visit(this);
+Binary::~Binary() {
+	delete left;
+	delete right;
 }
 
-Grouping::Grouping(Expr* expression) :
+Value Binary::accept(Visitor& visitor) {
+	return visitor.visitBinary(*this);
+}
+
+Grouping::Grouping(Expr* expression):
 	expression(expression) {};
 
+Grouping::~Grouping() {
+	delete expression;
+}
 
-Expr* Grouping::accept(GroupingVisitor& visitor) {
-	return visitor.visit(this);
+Value Grouping::accept(Visitor& visitor) {
+	return visitor.visitGrouping(*this);
 }
 
 
-Literal::Literal(std::any value) :
-	value(value) {};
+Literal::Literal(Value literal):
+	literal(literal) {};
 
-
-Expr* Literal::accept(LiteralVisitor& visitor) {
-	return visitor.visit(this);
+Value Literal::accept(Visitor& visitor) {
+	return visitor.visitLiteral(*this);
 }
 
 
-Unary::Unary(Token operation, Expr* right) :
+Unary::Unary(Token operation, Expr* right):
 	operation(operation), right(right) {};
 
-
-Expr* Unary::accept(UnaryVisitor& visitor) {
-	return visitor.visit(this);
+Unary::~Unary() {
+	delete right;
 }
 
+Value Unary::accept(Visitor& visitor) {
+	return visitor.visitUnary(*this);
+}

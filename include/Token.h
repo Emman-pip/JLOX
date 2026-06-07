@@ -15,6 +15,7 @@ class Token {
 		Token(TokenType type, std::string lexeme, std::any literal, int line);
 		// TODO: implement later
 		std::string toString();
+		TokenType get_type();
 };
 #endif
 
